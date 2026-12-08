@@ -1,0 +1,12 @@
+name: k8-node-demo
+
+services:
+  api:
+    build:
+      context: .
+    image: k8-node-demo:v1
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+    ports:
+      - '${APP_PORT:-3000}:3000'

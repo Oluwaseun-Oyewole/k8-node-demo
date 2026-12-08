@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8-node-demo
+  namespace: k8-node-demo
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: k8-node-demo
+
+  template:
+    metadata:
+      labels:
+        app: k8-node-demo
+
+    spec:
+      containers:
+        - name: k8-node-demo
+          image: k8-node-demo:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: k8-node-demo-config
+            - secretRef:
+                name: k8-node-demo-secret
+                optional: true
+          # Ready to receive traffic?
+          readinessProbe:
+            httpGet: { path: /health, port: 3000 }
+            periodSeconds: 5
+          # Still alive? If not, restart it
+          livenessProbe:
+            httpGet: { path: /health, port: 3000 }
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }

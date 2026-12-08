@@ -57,7 +57,7 @@ jobs:
 
       - name: Record the new tag in Git
         run: |
-          sed -i "s/newTag: .*/newTag: sha-${GITHUB_SHA}/" k8s/kustomization.yaml
+          sed -i "s/newTag: .*/newTag: sha-${GITHUB_SHA}/" k8/kustomization.yaml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "deploy: sha-${GITHUB_SHA}"

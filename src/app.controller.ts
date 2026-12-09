@@ -14,8 +14,4 @@ export class AppController {
   getHealth(): { status: string } {
     return this.appService.getHealth();
   }
-  @Get('version')
-  version() {
-    return { version: 'v2' };
-  }
 }

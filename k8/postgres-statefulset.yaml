@@ -21,9 +21,9 @@ spec:
             - containerPort: 5432
           env:
             - name: POSTGRES_USER
-              value: app
+              value: k8
             - name: POSTGRES_DB
-              value: appdb
+              value: k8db
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:

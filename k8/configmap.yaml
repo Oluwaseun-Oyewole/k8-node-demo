@@ -6,3 +6,7 @@ metadata:
 data:
   NODE_ENV: production
   PORT: '3000'
+  DB_HOST: postgres
+  DB_PORT: '5432'
+  DB_USER: k8
+  DB_NAME: k8db

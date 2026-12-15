@@ -29,6 +29,14 @@ spec:
             - secretRef:
                 name: k8-node-demo-secret
                 optional: true
+
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
+
           # Ready to receive traffic?
           readinessProbe:
             httpGet: { path: /health, port: 3000 }

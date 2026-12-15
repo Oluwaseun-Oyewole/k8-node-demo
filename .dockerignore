@@ -14,3 +14,5 @@ compose.yaml
 test
 README.md
 AGENTS.md
+k8
+argocd

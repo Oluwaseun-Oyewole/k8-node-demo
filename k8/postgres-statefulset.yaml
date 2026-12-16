@@ -24,7 +24,7 @@ spec:
               value: k8
             - name: POSTGRES_DB
               value: k8db
-            - name: POSTGRES_PASSWORD
+            - name: POSTGRES_PASSWORD 
               valueFrom:
                 secretKeyRef:
                   name: postgres-secret

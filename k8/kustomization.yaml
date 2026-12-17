@@ -9,6 +9,7 @@ resources:
   - postgres-statefulset.yaml
   - gateway.yaml
   - httproute.yaml
+  - hpa.yaml
 
 images:
   - name: k8-node-demo

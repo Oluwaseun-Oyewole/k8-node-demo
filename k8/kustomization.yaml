@@ -14,4 +14,4 @@ resources:
 images:
   - name: k8-node-demo
     newName: ghcr.io/oluwaseun-oyewole/k8-node-demo
-    newTag: sha-8292e03b5b3c9f4d867711a787164f46416a88f4
+    newTag: sha-b6eb38f4796fdd6a49fa3aed49ad742ed8518e9a
